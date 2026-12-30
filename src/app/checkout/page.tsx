@@ -116,6 +116,7 @@ export default function CheckoutPage() {
     });
     setConfirmedOrder(newOrder);
     clearCart();
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   };
 
   if (confirmedOrder) {
