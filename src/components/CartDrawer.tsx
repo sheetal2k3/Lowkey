@@ -68,7 +68,7 @@ export default function CartDrawer() {
 
       {/* Drawer Panel */}
       <aside
-        className="relative z-10 w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-black/10"
+        className="relative z-10 w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-black/10 animate-drawer-in"
         aria-label="Shopping bag"
       >
         {/* Header */}

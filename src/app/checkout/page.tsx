@@ -3,7 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, ArrowRight, Lock, ShoppingBag, ShieldCheck, Tag } from "lucide-react";
+import {
+  CheckCircle2,
+  ArrowRight,
+  Lock,
+  ShoppingBag,
+  ShieldCheck,
+  Tag,
+} from "lucide-react";
 import { useCart, type CartItem } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { useOrders } from "@/context/OrdersContext";
@@ -63,7 +70,11 @@ export default function CheckoutPage() {
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
   const [pincode, setPincode] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("UPI / QR");
+  const [paymentMethod, setPaymentMethod] = useState("UPI");
+  const [upiId, setUpiId] = useState("");
+  const [cardNumber, setCardNumber] = useState("");
+  const [cardExpiry, setCardExpiry] = useState("");
+  const [cardCvv, setCardCvv] = useState("");
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(
     null
   );
@@ -388,20 +399,129 @@ export default function CheckoutPage() {
                   className="w-full px-3.5 py-3 text-sm bg-cream/50 border border-black/15 focus:outline-none focus:border-maroon"
                 />
               </div>
+            </div>
 
-              <div>
-                <label className="block text-[11px] uppercase tracking-[0.14em] text-obsidian/70 mb-1.5">
+            {/* Editorial Segmented Payment Switcher */}
+            <div className="pt-5 border-t border-black/10 space-y-5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-xl text-obsidian">
                   Payment Method
-                </label>
-                <select
-                  value={paymentMethod}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="w-full px-3.5 py-3 text-sm bg-cream/50 border border-black/15 focus:outline-none focus:border-maroon"
-                >
-                  <option value="UPI / QR">UPI / QR</option>
-                  <option value="Credit / Debit Card">Credit / Debit Card</option>
-                  <option value="Cash on Delivery">Cash on Delivery</option>
-                </select>
+                </h2>
+                <span className="text-[10px] uppercase tracking-[0.18em] text-obsidian/50 flex items-center gap-1">
+                  <Lock className="w-3 h-3 text-maroon" />
+                  Encrypted
+                </span>
+              </div>
+
+              {/* 3-Tab Minimalist Bar */}
+              <div className="grid grid-cols-3 border border-black/15 bg-cream/40">
+                {[
+                  { id: "UPI", num: "01", label: "UPI" },
+                  { id: "Credit / Debit Card", num: "02", label: "Card" },
+                  { id: "Cash on Delivery", num: "03", label: "Cash" },
+                ].map((tab) => {
+                  const active = paymentMethod === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setPaymentMethod(tab.id)}
+                      className={`py-3 px-2 text-center border-r last:border-r-0 border-black/15 transition-colors ${
+                        active
+                          ? "bg-maroon text-cream"
+                          : "text-obsidian/70 hover:text-maroon hover:bg-white"
+                      }`}
+                    >
+                      <span
+                        className={`block text-[9px] uppercase tracking-[0.2em] ${
+                          active ? "text-cream/70" : "text-obsidian/40"
+                        }`}
+                      >
+                        {tab.num}
+                      </span>
+                      <span className="font-serif text-sm sm:text-base">
+                        {tab.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Minimalist Active Panel */}
+              <div className="bg-cream/50 border border-black/10 p-5">
+                {paymentMethod === "UPI" && (
+                  <div className="space-y-3">
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-obsidian/60">
+                      UPI ID (Optional for Instant QR)
+                    </label>
+                    <input
+                      type="text"
+                      value={upiId}
+                      onChange={(e) => setUpiId(e.target.value)}
+                      placeholder="name@upi"
+                      className="w-full py-2.5 text-sm bg-transparent border-b border-black/25 focus:outline-none focus:border-maroon text-obsidian placeholder:text-obsidian/35"
+                    />
+                    <p className="text-[11px] text-obsidian/55">
+                      Pay instantly via any UPI app or scan the QR at confirmation.
+                    </p>
+                  </div>
+                )}
+
+                {paymentMethod === "Credit / Debit Card" && (
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="col-span-2">
+                      <label className="block text-[10px] uppercase tracking-[0.18em] text-obsidian/60 mb-1">
+                        Card Number
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={19}
+                        value={cardNumber}
+                        onChange={(e) => setCardNumber(e.target.value)}
+                        placeholder="4532 •••• •••• 8810"
+                        className="w-full py-2 text-sm bg-transparent border-b border-black/25 focus:outline-none focus:border-maroon text-obsidian placeholder:text-obsidian/35"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.18em] text-obsidian/60 mb-1">
+                        Expiry
+                      </label>
+                      <input
+                        type="text"
+                        maxLength={5}
+                        value={cardExpiry}
+                        onChange={(e) => setCardExpiry(e.target.value)}
+                        placeholder="MM / YY"
+                        className="w-full py-2 text-sm bg-transparent border-b border-black/25 focus:outline-none focus:border-maroon text-obsidian placeholder:text-obsidian/35"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.18em] text-obsidian/60 mb-1">
+                        CVV
+                      </label>
+                      <input
+                        type="password"
+                        maxLength={4}
+                        value={cardCvv}
+                        onChange={(e) => setCardCvv(e.target.value)}
+                        placeholder="•••"
+                        className="w-full py-2 text-sm bg-transparent border-b border-black/25 focus:outline-none focus:border-maroon text-obsidian placeholder:text-obsidian/35"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {paymentMethod === "Cash on Delivery" && (
+                  <div className="space-y-1">
+                    <p className="font-serif text-sm text-obsidian">
+                      Pay at your doorstep
+                    </p>
+                    <p className="text-xs text-obsidian/60 leading-relaxed">
+                      Settle your order in cash or UPI upon delivery. No additional COD fee.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </div>

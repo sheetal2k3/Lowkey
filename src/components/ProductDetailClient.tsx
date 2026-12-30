@@ -201,7 +201,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             <button
               type="button"
               onClick={handleAdd}
-              className="flex-1 h-12 bg-maroon hover:bg-maroon-dark text-cream text-xs uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full sm:w-auto sm:flex-1 h-12 min-h-[48px] shrink-0 bg-maroon hover:bg-maroon-dark text-cream text-xs uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-2 transition-colors"
             >
               {added ? (
                 <>

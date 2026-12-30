@@ -133,7 +133,7 @@ export default function HomePage() {
 
         <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-16 text-center space-y-6">
           <h1 className="animate-hero-reveal animate-hero-delay-1 font-serif text-5xl sm:text-7xl lg:text-[94px] xl:text-[106px] text-cream leading-[0.94] tracking-tight">
-            Skin, <span className="italic font-normal">quietly</span> clinical.
+            Skin, <span className="italic font-normal">lowkey</span> clinical.
           </h1>
 
           <p className="animate-hero-reveal animate-hero-delay-2 text-sm sm:text-base text-cream/85 max-w-xl mx-auto leading-relaxed">
@@ -255,7 +255,7 @@ export default function HomePage() {
                 onClick={() => setQuizOpen(true)}
                 className="inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark text-cream text-xs uppercase tracking-[0.16em] px-7 py-4 transition-colors shrink-0"
               >
-                Take the 60s Skin Quiz
+                Take a small Quiz
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

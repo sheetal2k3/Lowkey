@@ -40,7 +40,7 @@ export default async function ProductPage({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {related.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}

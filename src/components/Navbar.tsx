@@ -34,6 +34,18 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [signInAnimating, setSignInAnimating] = useState(false);
+  const [bagAnimating, setBagAnimating] = useState(false);
+
+  const triggerSignInAnim = () => {
+    setSignInAnimating(true);
+    window.setTimeout(() => setSignInAnimating(false), 320);
+  };
+
+  const triggerBagAnim = () => {
+    setBagAnimating(true);
+    window.setTimeout(() => setBagAnimating(false), 320);
+  };
 
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
   const accountRef = useRef<HTMLDivElement | null>(null);
@@ -78,9 +90,9 @@ export default function Navbar() {
 
       {/* Minimalist Editorial Navbar */}
       <header className="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-black/10">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-8">
-          {/* Left: Logo + Clean Nav Links */}
-          <div className="flex items-center gap-8 lg:gap-10 shrink-0">
+        <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
+          {/* Left: Mobile/iPad Menu + Desktop Logo & Nav Links */}
+          <div className="flex items-center gap-6 lg:gap-10 shrink-0">
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -94,7 +106,10 @@ export default function Navbar() {
               )}
             </button>
 
-            <Link href="/" className="flex items-center shrink-0">
+            <Link
+              href="/"
+              className="flex items-center shrink-0 absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0"
+            >
               <div className="relative h-9 w-22 sm:h-10 sm:w-24 bg-maroon overflow-hidden">
                 <Image
                   src="/lowkey-logo.jpg"
@@ -120,12 +135,12 @@ export default function Navbar() {
             </nav>
           </div>
 
-          {/* Right: Underline Search + Account + Bag */}
-          <div className="flex items-center gap-6 lg:gap-8 flex-1 justify-end">
+          {/* Right: Underline Search (Desktop) + Account + Bag */}
+          <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 flex-1 justify-end">
             {/* Minimalist Underline Inline Search */}
             <div
               ref={searchBoxRef}
-              className="hidden md:block relative w-full max-w-[260px] lg:max-w-[300px]"
+              className="hidden lg:block relative w-full max-w-[260px] xl:max-w-[300px]"
             >
               <div className="relative flex items-center border-b border-black/20 focus-within:border-maroon transition-colors">
                 <Search className="w-3.5 h-3.5 text-obsidian/45 shrink-0" />
@@ -218,8 +233,13 @@ export default function Navbar() {
               <div ref={accountRef} className="relative hidden sm:block">
                 <button
                   type="button"
-                  onClick={() => setAccountOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] font-medium text-obsidian hover:text-maroon transition-colors py-1"
+                  onClick={() => {
+                    triggerSignInAnim();
+                    setAccountOpen((prev) => !prev);
+                  }}
+                  className={`inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] font-medium text-obsidian hover:text-maroon transition-all active:scale-90 py-1 ${
+                    signInAnimating ? "animate-press-pop" : ""
+                  }`}
                 >
                   <User className="w-3.5 h-3.5 text-maroon" />
                   <span className="max-w-[90px] truncate">
@@ -287,8 +307,13 @@ export default function Navbar() {
             ) : (
               <button
                 type="button"
-                onClick={openAuthModal}
-                className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] font-medium text-obsidian/80 hover:text-maroon transition-colors whitespace-nowrap"
+                onClick={() => {
+                  triggerSignInAnim();
+                  openAuthModal();
+                }}
+                className={`hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] font-medium text-obsidian/80 hover:text-maroon transition-all active:scale-90 whitespace-nowrap ${
+                  signInAnimating ? "animate-press-pop" : ""
+                }`}
               >
                 <User className="w-3.5 h-3.5" />
                 Sign In
@@ -298,8 +323,13 @@ export default function Navbar() {
             {/* Shopping Bag */}
             <button
               type="button"
-              onClick={openCart}
-              className="relative inline-flex items-center gap-1.5 text-obsidian hover:text-maroon transition-colors py-1"
+              onClick={() => {
+                triggerBagAnim();
+                openCart();
+              }}
+              className={`relative inline-flex items-center gap-1.5 text-obsidian hover:text-maroon transition-all active:scale-90 py-1 ${
+                bagAnimating ? "animate-press-pop" : ""
+              }`}
               aria-label="Open shopping bag"
             >
               <ShoppingBag className="w-[18px] h-[18px] stroke-[1.6]" />

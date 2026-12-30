@@ -133,7 +133,7 @@ export default function AuthModal() {
         onClick={closeAuthModal}
         aria-hidden="true"
       />
-      <div className="relative z-10 w-full max-w-md bg-white border border-black/10 p-6 sm:p-8 shadow-2xl">
+      <div className="relative z-10 w-full max-w-md bg-white border border-black/10 p-6 sm:p-8 shadow-2xl animate-modal-in">
         <button
           type="button"
           onClick={closeAuthModal}
